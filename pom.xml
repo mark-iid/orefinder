@@ -156,7 +156,7 @@
         <dependency>
             <groupId>org.mockbukkit.mockbukkit</groupId>
             <artifactId>mockbukkit-v26.3</artifactId>
-            <version>4.121.0</version>
+            <version>4.131.0</version>
             <scope>test</scope>
         </dependency>
         <!--
@@ -166,19 +166,15 @@
             Spigot API below. Declared before spigot-api so its superset classes win
             on the test classpath. Pinned to the exact paper build MockBukkit was
             compiled against, not merely the same MC line: RegistryAccessMock checks
-            paper-api's registry list against registry data bundled in the mockbukkit
-            jar, so a newer paper build fails every MockBukkit test with
-            "Null JSON element while retrieving `<registry>` - MockBukkit / MC version
-            mismatch?". mockbukkit-v26.3 4.121.0 targets 26.3.build.200-stable. To find
-            that value for a future module, read the string embedded in MockBukkit's
-            IncompatiblePaperVersionException — the jar's version_info.properties ships
-            unresolved Gradle placeholders and is useless. Bump this only in step with
-            the mockbukkit module above.
+            paper-api's registry list against registry data bundled in the MockBukkit
+            jar, so a mismatched build can fail registry initialization. Read
+            paper.api.full-version in gradle.properties at the matching MockBukkit
+            release tag before bumping this dependency.
         -->
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>26.3.build.200-stable</version>
+            <version>26.3.build.272-stable</version>
             <scope>test</scope>
         </dependency>
         <!--Spigot API-->
